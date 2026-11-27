@@ -8,10 +8,13 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   images: {
-    localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
+    // localPatterns: [
+    //   {
+    //     pathname: '/api/media/file/**',
+    //   },
+    // ],
+      remotePatterns: [
+      { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
   webpack: (webpackConfig) => {

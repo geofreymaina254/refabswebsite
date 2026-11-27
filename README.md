@@ -1,67 +1,114 @@
-# Payload Blank Template
+# REFABS – Next.js website
 
-This template comes configured with the bare minimum to get started on anything you need.
+Fire protection engineering website, converted from the Figma Make (Vite + hash-router) export
+to **Next.js App Router + TypeScript + Tailwind v4**.
 
-## Quick start
+- Every internal link uses `next/link` (no `<a>` tags, no `window.location.hash`)
+- Every image uses `next/image`
+- All icons come from `react-icons` (`fi` = Feather, `fa` for the social logos)
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Getting started
 
-## Quick Start - local setup
+```bash
+npm install
+npm run dev
+```
 
-To spin up this template locally, follow these steps:
+### Dropping this into an existing Next.js project
 
-### Clone
+1. Copy `src/` (merge `app/`, add `components/`, `data/`, `lib/`, `types/`), and `public/images/`.
+2. `npm i react-icons` and make sure Tailwind v4 is set up (`tailwindcss` + `@tailwindcss/postcss`).
+3. Add the Unsplash host to `next.config.ts` (see this repo's file) – or replace the photos with your own in `/public`.
+4. Make sure your `@/*` path alias points to `./src/*` (default with `create-next-app --src-dir`).
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+## Routes
 
-### Development
+| Original (hash) | Route                               | File                                              |
+| --------------- | ----------------------------------- | ------------------------------------------------- |
+| `#home`         | `/`                                 | `src/app/page.tsx`                                |
+| `#about`        | `/about`                            | `src/app/about/page.tsx`                          |
+| `#services`     | `/services`                         | `src/app/services/page.tsx`                       |
+| `#service`      | `/services/fire-safety-engineering` | `src/app/services/fire-safety-engineering/page.tsx` |
+| `#projects`     | `/projects`                         | `src/app/projects/page.tsx`                       |
+| `#products`     | `/products`                         | `src/app/products/page.tsx`                       |
+| `#insights`     | `/insights`                         | `src/app/insights/page.tsx`                       |
+| `#contact`      | `/contact`                          | `src/app/contact/page.tsx`                        |
+| `#quote`        | `/quote`                            | `src/app/quote/page.tsx`                          |
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+All URLs live in `src/lib/routes.ts`.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+## Structure
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+```
+src/
+├─ app/                     # routes only – pages just compose components
+│  ├─ layout.tsx            # fonts (next/font), Header, <main>, Footer
+│  ├─ styles.css            # the ONLY stylesheet: Tailwind import + theme tokens
+│  ├─ sitemap.ts / robots.ts
+│  ├─ icon.png              # favicon
+│  └─ <route>/page.tsx
+├─ components/
+│  ├─ layout/               # Header (client), Footer, Logo
+│  ├─ seo/                  # JsonLd
+│  ├─ ui/                   # ButtonLink, ButtonRow, TextLink, Eyebrow, SectionHead, SectionNumber,
+│  │                        # PageHero, FinalCTA
+│  ├─ home/                 # Hero, CapabilityRail, Intro, ServicesOverview, Expertise,
+│  │                        # FeaturedProjects, WhyRefabs, Standards
+│  ├─ services/             # ServiceCard, ServiceGrid, DivisionGrid, CapabilitiesSection,
+│  │                        # ServiceOverview, ScopeOfWork, ServiceFaq, FaqAccordion (client)
+│  ├─ about/                # CompanyIntro, MissionVision, Process, Industries
+│  ├─ projects/             # ProjectCard, PortfolioCard, ProjectsGallery (client filter)
+│  ├─ products/             # ProductCard, ProductCatalog (client search + filter)
+│  ├─ insights/             # FeaturedArticle, ArticleCard, ArticleGrid
+│  └─ contact/              # ContactInfo, EnquiryForm (client), ContactSection
+├─ data/                    # all copy/content as typed data (edit text here, not in JSX)
+│                           # incl. seo.ts: title + description for every page
+├─ lib/                     # routes.ts, cn.ts, layout.ts (container/section classes), seo.ts
+└─ types/
+```
 
-#### Docker (Optional)
+Only components that need state are client components (`Header`, `FaqAccordion`,
+`ProjectsGallery`, `ProductCatalog`, `EnquiryForm`). Everything else is a Server Component.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Styling
 
-To do so, follow these steps:
+Tailwind only. There is a single stylesheet, `src/app/styles.css`, which holds:
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+- `@import 'tailwindcss'`
+- `@theme` tokens: brand colours (`navy`, `orange`, `warm`, ...), fonts (`font-display` = Manrope),
+  and the breakpoints from the original design
+- two tiny base rules (headings use the display font; buttons get a pointer cursor)
 
-## How it works
+Everything else is utility classes in the components. Things worth knowing:
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+- **Breakpoints are mobile-first:** base = up to 520px, `sm:` 521px+, `md:` 801px+, `lg:` 1101px+
+  (the same three cut-offs the original CSS used, just inverted).
+- **Shared layout classes** live in `src/lib/layout.ts` (`container`, `sectionY`, `icon`).
+- **Buttons:** `components/ui/button-styles.ts` is the single source for button classes, used by
+  `<ButtonLink>` and by real `<button>`s (the enquiry form).
+- To change a brand colour, edit it once under `@theme` in `styles.css`.
 
-### Collections
+## SEO
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+- `data/seo.ts` holds the title, description, keywords and path for every page.
+- `lib/seo.ts` has `createMetadata()`, which each `page.tsx` uses to emit the title, description,
+  canonical URL, Open Graph and Twitter card tags.
+- `app/layout.tsx` sets `metadataBase`, the title template (`%s | REFABS`), robots, viewport/theme colour
+  and Organization (LocalBusiness) JSON-LD. The service page also emits FAQPage + BreadcrumbList JSON-LD.
+- `app/sitemap.ts` and `app/robots.ts` generate `/sitemap.xml` and `/robots.txt` from the same data.
+- **Set `NEXT_PUBLIC_SITE_URL`** (e.g. in `.env.production`) to the real domain. Canonical URLs, the sitemap
+  and share images all resolve against it. The fallback in `data/site.ts` is only a placeholder.
+- The social share image is `/images/refabs-hero.png`. Swap in a 1200x630 image when you have one
+  (update `ogImage` in `lib/seo.ts`).
 
-- #### Users (Authentication)
+## Things to know
 
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+- **Enquiry form:** it only shows the success state. Wire `handleSubmit` in
+  `components/contact/EnquiryForm.tsx` to an API route / server action / email service.
+- **Service detail:** the design only included one detail page (Fire Safety Engineering), so every
+  service card links to it. To add more, turn it into `services/[slug]/page.tsx` driven by `data/services.ts`.
+- **Insights:** article cards link back to `/insights` because there are no article pages yet.
+- **Placeholders to fill in:** social URLs in `data/site.ts` (the JSON-LD `sameAs` list ignores `#`);
+  Unsplash photos -> your own in `/public`.
+- **Staging:** pages are indexable. For a private staging site, add `robots: { index: false }` in
+  `layout.tsx` metadata.
