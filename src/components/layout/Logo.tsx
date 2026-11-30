@@ -14,7 +14,13 @@ export default function Logo({ light = false }: { light?: boolean }) {
       )}
       aria-label={`${site.name} home`}
     >
-      <Image src="/images/logo/logo.png" alt={`${site.name} logo`} width={100} height={100} />
+      <Image
+        src="/images/logo/logo.png"
+        alt={`${site.name} logo`}
+        width={100}
+        height={100}
+        className="w-16 md:w-24"
+      />
     </Link>
   )
 }
