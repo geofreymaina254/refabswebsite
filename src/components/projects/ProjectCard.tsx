@@ -27,7 +27,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         className="object-cover transition-all duration-500 group-hover:scale-[1.035]"
       />
       <div className="absolute right-[25px] bottom-[25px] left-[30px] z-2 text-white">
-        <span className="text-[10px] uppercase tracking-[.15em] text-[#d6dce1]">{project.category}</span>
+        <span className="text-[10px] uppercase tracking-[.15em] text-[#d6dce1]">
+          {project.category}
+        </span>
         <h3 className="mt-2 text-2xl">{project.name}</h3>
         <Link
           href={ROUTES.projects}

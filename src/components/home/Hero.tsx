@@ -39,11 +39,16 @@ export default function Hero() {
         <h1 className="mb-[30px] max-w-[950px] text-[42px] font-medium leading-[.88] tracking-[-.06em] sm:text-[49px] md:text-[length:clamp(58px,6.2vw,96px)]">
           Engineering
           <br />
-          safety. <em className="font-normal not-italic text-[#c8d0d6]">Protecting<br />what matters.</em>
+          safety.{' '}
+          <em className="font-normal not-italic text-[#c8d0d6]">
+            Protecting
+            <br />
+            what matters.
+          </em>
         </h1>
         <p className="mb-[38px] max-w-[520px] border-l-2 border-orange pl-[15px] text-[14px] leading-[1.75] text-[#d1d8dd] sm:pl-5 md:max-w-[590px] md:pl-[82px] md:text-[15px]">
-          Advanced fire protection engineering, intelligent safety systems and reliable building services designed to
-          protect people, property and critical infrastructure.
+          Advanced fire protection engineering, intelligent safety systems and reliable building
+          services designed to protect people, property and critical infrastructure.
         </p>
         <ButtonRow>
           <ButtonLink href={ROUTES.services} withArrow>
@@ -60,7 +65,9 @@ export default function Hero() {
         <div className="absolute top-2 right-3 text-xl text-orange">
           <FiPlus className={`${icon} size-[14px]`} aria-hidden="true" />
         </div>
-        <span className="text-[9px] uppercase tracking-[.15em] text-[#9fafba]">Systems overview</span>
+        <span className="text-[9px] uppercase tracking-[.15em] text-[#9fafba]">
+          Systems overview
+        </span>
         <b className="mt-[22px] mb-[38px] block font-display text-[23px] font-medium leading-[1.25]">
           Life safety,
           <br />

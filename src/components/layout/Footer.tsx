@@ -7,20 +7,22 @@ import { footerCompanyNav } from '@/data/navigation'
 import { services } from '@/data/services'
 import Logo from './Logo'
 
-const columnHeading = 'mb-6 text-[11px] font-semibold uppercase leading-[normal] tracking-[.15em] text-[#7f919e]'
-const footerLink = 'text-left text-xs leading-[1.6] text-[#bdc6cc] hover:text-white'
-const socialLink = 'grid size-[35px] place-items-center border border-white/[.27] text-xs text-white'
+const columnHeading =
+  'mb-6 text-[11px] font-semibold uppercase leading-[normal] tracking-[.15em] text-[#7f919e]'
+const footerLink = 'text-left text-xs leading-[1.6] text-navy hover:text-white'
+const socialLink = 'grid size-[35px] place-items-center border border-navy text-xs text-navy'
 
 export default function Footer() {
   return (
-    <footer className="bg-[#091e30] pt-[75px] text-white">
+    <footer className="bg-[#ebebeb] pt-[75px] text-white">
       <div
         className={`${container} grid grid-cols-2 gap-[35px] pb-[65px] sm:grid-cols-[1.5fr_1fr_1fr] md:grid-cols-[2fr_1fr_1.3fr_1.2fr] lg:gap-[70px]`}
       >
         <div className="col-span-full sm:col-span-1">
           <Logo light />
           <p className="my-[26px] max-w-[320px] text-[13px] leading-[1.7] text-[#9dacb7]">
-            Reliable fire protection engineering and building safety solutions for complex environments.
+            Reliable fire protection engineering and building safety solutions for complex
+            environments.
           </p>
           <div className="flex gap-2">
             <Link href={site.socials.linkedin} className={socialLink} aria-label="LinkedIn">
@@ -58,7 +60,7 @@ export default function Footer() {
           <Link href={site.emailHref} className={footerLink}>
             {site.email}
           </Link>
-          <p className="text-left text-xs leading-[1.6] text-[#bdc6cc]">
+          <p className="text-left text-xs leading-[1.6] text-navy/70">
             {site.addressLines[0]}
             <br />
             {site.addressLines[1]}
