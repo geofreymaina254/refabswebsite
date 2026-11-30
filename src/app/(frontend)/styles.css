@@ -21,6 +21,12 @@
   --breakpoint-sm: 521px;
   --breakpoint-md: 801px;
   --breakpoint-lg: 1101px;
+
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
 }
 
 /* `inline` so the next/font CSS variables set on <html> resolve at the point of use */

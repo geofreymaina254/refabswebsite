@@ -1,104 +1,92 @@
 import Image from 'next/image'
-import { FiArrowDown, FiPlus } from 'react-icons/fi'
 import { ROUTES } from '@/lib/routes'
-import { container, icon } from '@/lib/layout'
+import { container } from '@/lib/layout'
 import { HERO_IMAGE } from '@/data/images'
 import ButtonLink from '@/components/ui/ButtonLink'
 import ButtonRow from '@/components/ui/ButtonRow'
 
+const FACTS = [
+  { value: '04', label: 'Integrated disciplines' },
+  { value: '24/7', label: 'System readiness' },
+]
+
 export default function Hero() {
   return (
-    <section className="relative h-[calc(100svh_-_72px)] min-h-[690px] overflow-hidden bg-navy text-white sm:min-h-[660px] md:h-[calc(100vh_-_84px)] md:min-h-[670px]">
-      {/* Background photo + dark wash */}
-      <div className="absolute inset-0 after:absolute after:inset-0 after:bg-[#071b2b] after:opacity-[.68]">
-        <Image
-          src={HERO_IMAGE}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[65%_center] md:object-center"
-        />
-      </div>
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate flex min-h-[calc(100svh_-_72px)] flex-col overflow-hidden bg-navy text-white md:min-h-[calc(100svh_-_84px)]"
+    >
+      {/* Background photo */}
+      <Image
+        src={HERO_IMAGE}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-30 object-cover object-[65%_center] md:object-center"
+      />
 
-      {/* Decorative column guides */}
+      {/* Overlays: even wash for legibility, a left-to-right fade for the text column,
+          and a bottom fade so the facts bar sits on solid ground */}
+      <div className="absolute inset-0 -z-20 bg-[#071b2b]/60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 m-auto w-[calc(100%_-_40px)] border-x border-white/[.11] before:absolute before:inset-y-0 before:left-[33.333%] before:w-px before:bg-white/[.11] after:absolute after:inset-y-0 after:left-[66.666%] after:w-px after:bg-white/[.11] md:w-[min(1280px,calc(100%_-_64px))]"
+        className="absolute inset-0 -z-20 bg-gradient-to-r from-[#071b2b]/85 via-[#071b2b]/40 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 -z-20 bg-gradient-to-t from-[#071b2b]/90 via-transparent to-transparent"
         aria-hidden="true"
       />
 
-      <div className={`${container} relative flex h-full flex-col justify-center pb-5`}>
-        <div className="absolute inset-x-0 top-[22px] flex justify-between text-[9px] font-medium uppercase leading-none tracking-[.18em] text-white/50 sm:top-[34px]">
-          <span>REF / 001</span>
-          <span>35.6762° E</span>
-        </div>
-
-        <p className="mb-[27px] max-w-[280px] text-[8px] font-semibold uppercase tracking-[.18em] text-[#d5dce1] sm:max-w-none sm:text-[11px]">
-          Independent fire protection engineering • East Africa
+      {/* Main content */}
+      <div className={`${container} flex flex-1 flex-col justify-center py-14 sm:py-16 md:py-20`}>
+        <p className="mb-6 flex items-center gap-3 text-[13px] font-medium text-[#d5dce1] sm:text-sm md:mb-8">
+          <span className="h-0.5 w-8 shrink-0 bg-orange md:w-10" aria-hidden="true" />
+          Independent fire protection engineering in East Africa
         </p>
-        <h1 className="mb-[30px] max-w-[950px] text-[42px] font-medium leading-[.88] tracking-[-.06em] sm:text-[49px] md:text-[length:clamp(58px,6.2vw,96px)]">
-          Engineering
-          <br />
-          safety.{' '}
-          <em className="font-normal not-italic text-[#c8d0d6]">
-            Protecting
-            <br />
-            what matters.
-          </em>
+
+        <h1
+          id="hero-heading"
+          className="max-w-[15ch] text-balance font-display text-[clamp(2.5rem,7vw+0.5rem,5.75rem)] font-medium leading-[1.04] tracking-[-0.03em] sm:max-w-[18ch] md:max-w-[20ch]"
+        >
+          <span className="block">Engineering safety.</span>
+          <span className="block">Protecting what matters.</span>
         </h1>
-        <p className="mb-[38px] max-w-[520px] border-l-2 border-orange pl-[15px] text-[14px] leading-[1.75] text-[#d1d8dd] sm:pl-5 md:max-w-[590px] md:pl-[82px] md:text-[15px]">
+
+        <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-[#d1d8dd] md:mt-8 md:text-lg md:leading-[1.7]">
           Advanced fire protection engineering, intelligent safety systems and reliable building
           services designed to protect people, property and critical infrastructure.
         </p>
-        <ButtonRow>
-          <ButtonLink href={ROUTES.services} withArrow>
-            Explore our services
-          </ButtonLink>
-          <ButtonLink href={ROUTES.contact} variant="outline-light">
-            Talk to our experts
-          </ButtonLink>
-        </ButtonRow>
+
+        <div className="mt-8 md:mt-10">
+          <ButtonRow>
+            <ButtonLink href={ROUTES.services}>Explore our services</ButtonLink>
+            <ButtonLink href={ROUTES.contact} variant="outline-light">
+              Talk to our experts
+            </ButtonLink>
+          </ButtonRow>
+        </div>
       </div>
 
-      {/* Floating systems card (desktop only) */}
-      <aside className="absolute top-[150px] right-[7vw] hidden w-[230px] border border-white/[.26] bg-navy/91 p-7 text-white backdrop-blur-[8px] md:block">
-        <div className="absolute top-2 right-3 text-xl text-orange">
-          <FiPlus className={`${icon} size-[14px]`} aria-hidden="true" />
-        </div>
-        <span className="text-[9px] uppercase tracking-[.15em] text-[#9fafba]">
-          Systems overview
-        </span>
-        <b className="mt-[22px] mb-[38px] block font-display text-[23px] font-medium leading-[1.25]">
-          Life safety,
-          <br />
-          engineered.
-        </b>
-        <div className="mt-[13px] flex items-center gap-[11px] border-t border-white/[.22] pt-[13px]">
-          <i className="size-1.5 bg-orange" />
-          <p className="text-[9px] uppercase tracking-[.08em] text-[#aebbc4]">
-            <strong className="mr-[5px] text-[13px] text-white">04</strong> integrated disciplines
-          </p>
-        </div>
-        <div className="mt-[13px] flex items-center gap-[11px] border-t border-white/[.22] pt-[13px]">
-          <i className="size-1.5 bg-orange" />
-          <p className="text-[9px] uppercase tracking-[.08em] text-[#aebbc4]">
-            <strong className="mr-[5px] text-[13px] text-white">24/7</strong> system readiness
-          </p>
-        </div>
-      </aside>
-
-      {/* Vertical caption on the right edge (desktop only) */}
-      <div className="absolute top-1/2 right-0 hidden w-[260px] origin-[100%_0] items-center gap-[13px] text-[10px] uppercase tracking-[.15em] [transform:rotate(90deg)_translateX(50%)] md:flex">
-        <span className="text-orange">01</span>
-        <i className="h-px w-[55px] bg-white/[.38]" />
-        <span>Safety by design</span>
-      </div>
-
-      <div className="absolute bottom-8 left-5 hidden text-[10px] uppercase tracking-[.16em] text-[#b8c0c6] sm:block md:left-[calc((100%_-_min(1280px,calc(100%_-_64px)))/2)]">
-        Scroll to explore{' '}
-        <span className="ml-[14px] text-orange">
-          <FiArrowDown className={`${icon} inline-block size-3 align-[-1px]`} aria-hidden="true" />
-        </span>
+      {/* Facts bar */}
+      <div className="border-t border-white/15 bg-navy/60 backdrop-blur-sm">
+        <dl className={`${container} grid grid-cols-2 sm:flex sm:gap-0`}>
+          {FACTS.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={`flex flex-col gap-2 py-5 md:py-6 ${
+                i === 0
+                  ? 'pr-5 sm:pr-12 md:pr-16'
+                  : 'border-l border-white/15 pl-5 sm:pl-12 md:pl-16'
+              }`}
+            >
+              <dt className="order-2 text-[13px] text-[#aebbc4] md:text-sm">{fact.label}</dt>
+              <dd className="font-display text-2xl font-medium leading-none tracking-[-0.01em] md:text-3xl">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
